@@ -3,14 +3,16 @@ name: Deploy to AWS ECS
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'terraform/**'
+      - '**.md'
 
 env:
-  AWS_REGION: us-east-1                          # Change to your region
-  ECR_REPOSITORY: portfolio                       # Your ECR repo name
-  ECS_CLUSTER: portfolio-cluster                  # Your ECS cluster name
-  ECS_SERVICE: portfolio-service                  # Your ECS service name
-  ECS_TASK_DEFINITION: .aws/task-definition.json  # Path to task def
-  CONTAINER_NAME: portfolio                       # Container name in task def
+  AWS_REGION: eu-west-1
+  ECR_REPOSITORY: portfolio
+  ECS_CLUSTER: portfolio-cluster
+  ECS_SERVICE: portfolio-service
+  CONTAINER_NAME: portfolio
 
 jobs:
   deploy:
@@ -39,16 +41,23 @@ jobs:
           IMAGE_TAG: ${{ github.sha }}
         run: |
           docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
-          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:latest .
+          docker tag $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG $ECR_REGISTRY/$ECR_REPOSITORY:latest
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
           echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
+
+      - name: Download current task definition
+        run: |
+          aws ecs describe-task-definition \
+            --task-definition ${{ env.CONTAINER_NAME }} \
+            --query 'taskDefinition' \
+            --output json > task-def.json
 
       - name: Fill in new image ID in task definition
         id: task-def
         uses: aws-actions/amazon-ecs-render-task-definition@v1
         with:
-          task-definition: ${{ env.ECS_TASK_DEFINITION }}
+          task-definition: task-def.json
           container-name: ${{ env.CONTAINER_NAME }}
           image: ${{ steps.build-image.outputs.image }}
 

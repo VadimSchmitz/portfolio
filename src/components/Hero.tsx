@@ -1,29 +1,23 @@
+import AsciiHero from './AsciiHero'
+
 export default function Hero() {
   return (
-    <section className="hero" id="hero">
-      <div className="container">
-        <div className="hero-content">
-          <div className="hero-badge fade-in">
-            <span className="dot" />
-            Available for work
-          </div>
-          <h1 className="fade-in fade-in-delay-1">
-            I build things<br />
-            with <span className="gradient-text">math & code</span>
-          </h1>
-          <p className="fade-in fade-in-delay-2">
-            Developer exploring the intersection of mathematics, visualization,
-            and software engineering. Currently diving deep into cloud infrastructure
-            and interactive experiences.
-          </p>
-          <div className="hero-buttons fade-in fade-in-delay-3">
-            <a href="#projects" className="btn btn-primary">
-              View Projects →
-            </a>
-            <a href="#contact" className="btn btn-secondary">
-              Get in Touch
-            </a>
-          </div>
+    <section className="hero">
+      <div className="hero-bg">
+        <AsciiHero />
+      </div>
+      <div className="hero-fg">
+        <p className="hero-greeting">Hi, I'm</p>
+        <h1>Vadim Schmitz</h1>
+        <p className="hero-role">Software Developer</p>
+        <p className="hero-sub">
+          I work with industrial systems, automation, and infrastructure.
+          Based in the Netherlands.
+        </p>
+        <div className="hero-cta">
+          <a href="#experience" className="active">cv</a>
+          <a href="#projects">projects</a>
+          <a href="#contact">contact</a>
         </div>
       </div>
     </section>

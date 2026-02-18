@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      # Mount source code — changes on host are reflected instantly
+      - ./src:/app/src
+      - ./index.html:/app/index.html
+      - ./vite.config.ts:/app/vite.config.ts
+      - ./tsconfig.json:/app/tsconfig.json
+      # Prevent node_modules from being overwritten by host
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true   # Ensures file watching works in Docker

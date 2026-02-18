@@ -1,8 +1,9 @@
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container">
-        <p>Built with React, Three.js & math · {new Date().getFullYear()}</p>
+      <div className="footer-inner">
+        <span>© {new Date().getFullYear()} Vadim Schmitz</span>
+        <span>Built with React & TypeScript</span>
       </div>
     </footer>
   )
