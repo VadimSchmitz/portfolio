@@ -41,8 +41,8 @@
       "Effect": "Allow",
       "Action": "iam:PassRole",
       "Resource": [
-        "arn:aws:iam::662080330989:role/portfolio-ecs-execution-role",
-        "arn:aws:iam::662080330989:role/portfolio-ecs-task-role"
+        "arn:aws:iam::662080330989:role/portfolio-ecs-execution",
+        "arn:aws:iam::662080330989:role/portfolio-ec2-ecs-role"
       ]
     }
   ]
